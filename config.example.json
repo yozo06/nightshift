@@ -1,0 +1,14 @@
+{
+ "_about": "Copy to config.json (never committed) and fill in your own values. Every value here is a neutral example.",
+ "repoPath": "~/code/your-repo",
+ "stateDir": "~/.nightshift",
+ "prLinkBase": "https://code.example.com/your-team/your-repo/pull/",
+ "fetchRemote": "origin",
+ "releaseBranch": "main",
+ "ownerIds": ["your-user-slug", "Your Display Name"],
+ "botAccounts": ["ci-bot"],
+ "pageSlug": "your-page-id",
+ "allowedLinkHosts": ["https://code.example.com/", "https://tickets.example.com/"],
+ "journalRoots": ["~/.nightshift/journals"],
+ "namesFile": "~/.nightshift/names.json"
+}

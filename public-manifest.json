@@ -1,0 +1,13 @@
+{
+ "_about": "The only files the public copy gets. Name each file; no wildcards. Add a file only after it passes the export scan unchanged.",
+ "files": [
+  ".gitignore",
+  "README.md",
+  "DIRECTION.md",
+  "config.example.json",
+  "public-manifest.json",
+  "tools/export-public.mjs",
+  "tests/mac/export.test.mjs",
+  "tests/wrap-local.sh"
+ ]
+}
