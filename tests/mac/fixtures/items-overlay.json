@@ -1,0 +1,11 @@
+{
+ "items": {
+  "autoAt": "2026-12-08T01:00:00.000Z",
+  "byId": {
+   "item-a": {"group": "shipped", "timeline": [["2026-12-07", "Merged to the release branch."]]},
+   "item-b": {"ball": "Waits on review"}
+  }
+ },
+ "tracks": {"autoAt": "2026-12-08T01:00:00.000Z", "byId": {"track-a": {"day": 12}}},
+ "plan": {"autoAt": "2026-12-08T01:00:00.000Z", "week": 2, "shipped": 14, "unlinked": 3}
+}

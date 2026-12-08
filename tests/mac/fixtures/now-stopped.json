@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "run": "run-20261207T223015",
+ "kind": "night",
+ "start": "2026-12-07T17:00:15.000Z",
+ "step": "stopped",
+ "stepAt": "2026-12-07T17:00:20.000Z",
+ "staleAfter": 20,
+ "picks": 0,
+ "held": 0,
+ "stop": "vpn",
+ "end": "2026-12-07T17:00:20.000Z"
+}

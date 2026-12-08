@@ -1,0 +1,77 @@
+{
+ "v": 1,
+ "day": "2026-12-06",
+ "at": "2026-12-06T18:30:00.000Z",
+ "final": false,
+ "missing": [
+  "merged",
+  "usage"
+ ],
+ "work": {
+  "merged": null,
+  "sent": 2,
+  "decided": null,
+  "used": 1,
+  "shipped": null
+ },
+ "deputy": {
+  "drafted": 3,
+  "redo": 0,
+  "failed": 1,
+  "facts": null
+ },
+ "you": {
+  "walked": null,
+  "presses": 4
+ },
+ "spend": {
+  "runs": 1,
+  "stopped": 1,
+  "minutes": null,
+  "mainOut": null,
+  "agents": {
+   "opus": null,
+   "sonnet": null,
+   "haiku": null,
+   "other": null
+  },
+  "in": {
+   "opus": null,
+   "sonnet": null,
+   "haiku": null,
+   "other": null
+  },
+  "out": {
+   "opus": null,
+   "sonnet": null,
+   "haiku": null,
+   "other": null
+  },
+  "cacheRead": {
+   "opus": null,
+   "sonnet": null,
+   "haiku": null,
+   "other": null
+  },
+  "cacheWrite": {
+   "opus": null,
+   "sonnet": null,
+   "haiku": null,
+   "other": null
+  }
+ },
+ "runs": [
+  {
+   "id": "run-20261207T223011",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-06T17:00:20.000Z",
+   "ok": false,
+   "picks": 0,
+   "reviewed": 0,
+   "stop": "vpn"
+  }
+ ],
+ "shipped": [],
+ "unlinked": null
+}

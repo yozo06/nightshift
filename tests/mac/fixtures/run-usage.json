@@ -1,0 +1,12 @@
+{
+ "main": {"model": "sonnet", "in": 3400, "out": 78000, "cacheRead": 1500000, "cacheWrite": 80000},
+ "subs": {
+  "opus": {"n": 3, "in": 1200, "out": 199000, "cacheRead": 900000, "cacheWrite": 50000},
+  "sonnet": {"n": 6, "in": 3400, "out": 251000, "cacheRead": 1500000, "cacheWrite": 80000},
+  "haiku": {"n": 0, "in": 0, "out": 0, "cacheRead": 0, "cacheWrite": 0},
+  "other": {"n": 0, "in": 0, "out": 0, "cacheRead": 0, "cacheWrite": 0}
+ },
+ "minutes": 72,
+ "from": "2026-12-07T17:00:15.000Z",
+ "to": "2026-12-07T18:12:40.000Z"
+}

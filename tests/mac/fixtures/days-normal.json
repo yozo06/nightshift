@@ -1,0 +1,82 @@
+{
+ "v": 1,
+ "day": "2026-12-07",
+ "at": "2026-12-07T18:30:00.000Z",
+ "final": false,
+ "missing": [],
+ "work": {
+  "merged": 3,
+  "sent": 5,
+  "decided": 2,
+  "used": 4,
+  "shipped": null
+ },
+ "deputy": {
+  "drafted": 6,
+  "redo": 2,
+  "failed": 0,
+  "facts": null
+ },
+ "you": {
+  "walked": 5,
+  "presses": 11
+ },
+ "spend": {
+  "runs": 2,
+  "stopped": 0,
+  "minutes": 84,
+  "mainOut": 78000,
+  "agents": {
+   "opus": 0,
+   "sonnet": 6,
+   "haiku": 0,
+   "other": 0
+  },
+  "in": {
+   "opus": 1200,
+   "sonnet": 3400,
+   "haiku": 0,
+   "other": 0
+  },
+  "out": {
+   "opus": 199000,
+   "sonnet": 251000,
+   "haiku": 0,
+   "other": 0
+  },
+  "cacheRead": {
+   "opus": 900000,
+   "sonnet": 640000,
+   "haiku": 0,
+   "other": 0
+  },
+  "cacheWrite": {
+   "opus": 50000,
+   "sonnet": 80000,
+   "haiku": 0,
+   "other": 0
+  }
+ },
+ "runs": [
+  {
+   "id": "run-20261207T223015",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": true,
+   "picks": 4,
+   "reviewed": 4
+  },
+  {
+   "id": "run-20261207T223016",
+   "kind": "sweep",
+   "start": "2026-12-07T10:00:00.000Z",
+   "end": "2026-12-07T10:20:00.000Z",
+   "ok": true,
+   "picks": 1,
+   "reviewed": 1
+  }
+ ],
+ "shipped": [],
+ "unlinked": null
+}

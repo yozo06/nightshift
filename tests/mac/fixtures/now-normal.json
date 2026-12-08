@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "run": "run-20261207T223015",
+ "kind": "night",
+ "start": "2026-12-07T17:00:15.000Z",
+ "step": "review",
+ "stepAt": "2026-12-07T17:01:02.000Z",
+ "staleAfter": 90,
+ "picks": 4,
+ "held": 1
+}

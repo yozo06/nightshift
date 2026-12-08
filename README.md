@@ -20,8 +20,24 @@ has one writer: the page writes answers, settings and requests; the deputy write
 
 ## Settings
 
-Everything private (repository folder, hosts, account names, the page id) goes in a `config.json` that never enters
-this repository. `config.example.json` lists the keys with neutral values.
+Everything private (repository folder, hosts, account names, the page id) goes in a `config.json` in the tool's root
+folder (the one above `tools/`) that never enters this repository. `config.example.json` lists the keys with neutral
+values. The tools read it through `tools/settings.mjs` (`tools/now.mjs` also reads three of its keys directly). There is no built-in value to fall back on: a tool that
+needs a key the file does not hold stops with one line naming the key. No password, token or key goes in this file; the
+tools do not handle those at all.
+
+| Key | What it is for |
+| --- | --- |
+| `authorId` | The owner's account name on the code host. It is used to tell the owner's merged pull requests from others, and it is added to the names the privacy filter masks. |
+| `repository` | The repository's name on the code host. Pull request lists and activity are matched to it. |
+| `projectKey` | The code host's key for the project that holds the repository. |
+| `releaseBranch` | The branch that merged pull requests land on. |
+| `repoPath` | The folder of the owner's clone of the repository. Reviews read it with git; nothing in it is ever changed. |
+| `prLinkBase` | The start of a pull request's web link (it ends with a slash; the number follows). It must start with `http://` or `https://`. |
+| `pageSlug` | The id of the hosted page's database, the one place the page and the machine side meet. |
+| `botAccounts` | Accounts on the code host that are robots, not people. The team view leaves them out. |
+| `recordsRoot` | The folder where the app keeps its session records. The tools read them to check what was sent and to count what a run used. |
+| `knownWords` | Optional. Words of your own (product, company) that the privacy filter must never mask as if they were a person's name. |
 
 ## Contributing
 

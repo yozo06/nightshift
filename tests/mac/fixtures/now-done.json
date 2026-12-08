@@ -1,0 +1,16 @@
+{
+ "v": 1,
+ "run": "run-20261207T223015",
+ "kind": "night",
+ "start": "2026-12-07T17:00:15.000Z",
+ "step": "done",
+ "stepAt": "2026-12-07T18:12:40.000Z",
+ "staleAfter": 90,
+ "picks": 4,
+ "held": 1,
+ "end": "2026-12-07T18:12:40.000Z",
+ "writes": {
+  "reviews": "ok",
+  "board": "none"
+ }
+}

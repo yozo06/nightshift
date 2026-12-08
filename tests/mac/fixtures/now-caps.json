@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "run": "run-20261207T223015",
+ "kind": "session",
+ "start": "2026-12-07T17:00:15.000Z",
+ "step": "stopped",
+ "stepAt": "2026-12-07T21:00:15.000Z",
+ "staleAfter": 240,
+ "picks": 12,
+ "held": 50,
+ "stop": "error",
+ "end": "2026-12-07T21:00:15.000Z",
+ "writes": {
+  "reviews": "differs",
+  "board": "refused"
+ }
+}

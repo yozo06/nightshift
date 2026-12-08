@@ -1,0 +1,146 @@
+{
+ "v": 1,
+ "day": "2026-12-05",
+ "at": "2026-12-05T18:30:00.000Z",
+ "final": true,
+ "missing": [
+  "merged",
+  "marks",
+  "answers",
+  "claims",
+  "flags",
+  "requests",
+  "settings",
+  "runs",
+  "usage"
+ ],
+ "work": {
+  "merged": 1000000,
+  "sent": 1000000,
+  "decided": 1000000,
+  "used": 1000000,
+  "shipped": null
+ },
+ "deputy": {
+  "drafted": 1000000,
+  "redo": 1000000,
+  "failed": 1000000,
+  "facts": null
+ },
+ "you": {
+  "walked": 1000000,
+  "presses": 1000000
+ },
+ "spend": {
+  "runs": 1000000,
+  "stopped": 1000000,
+  "minutes": 10000000000,
+  "mainOut": 10000000000,
+  "agents": {
+   "opus": 10000000000,
+   "sonnet": 10000000000,
+   "haiku": 10000000000,
+   "other": 10000000000
+  },
+  "in": {
+   "opus": 10000000000,
+   "sonnet": 10000000000,
+   "haiku": 10000000000,
+   "other": 10000000000
+  },
+  "out": {
+   "opus": 10000000000,
+   "sonnet": 10000000000,
+   "haiku": 10000000000,
+   "other": 10000000000
+  },
+  "cacheRead": {
+   "opus": 10000000000,
+   "sonnet": 10000000000,
+   "haiku": 10000000000,
+   "other": 10000000000
+  },
+  "cacheWrite": {
+   "opus": 10000000000,
+   "sonnet": 10000000000,
+   "haiku": 10000000000,
+   "other": 10000000000
+  }
+ },
+ "runs": [
+  {
+   "id": "run-20261207T223000",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": true,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223001",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": false,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223002",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": true,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223003",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": false,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223004",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": true,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223005",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": false,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223006",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": true,
+   "picks": 12,
+   "reviewed": 12
+  },
+  {
+   "id": "run-20261207T223007",
+   "kind": "night",
+   "start": "2026-12-07T17:00:15.000Z",
+   "end": "2026-12-07T18:12:40.000Z",
+   "ok": false,
+   "picks": 12,
+   "reviewed": 12
+  }
+ ],
+ "shipped": [],
+ "unlinked": null
+}
