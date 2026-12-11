@@ -12,6 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FIX = HERE + '/fixtures/';
 const TOOL = process.env.NS_NOW_TOOL || HERE + '/../../tools/now.mjs';
 const TMP = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'ns-now-'));
+process.on('exit', () => fs.rmSync(TMP, { recursive: true, force: true }));   // a test removes what it made
 const N = await import(TOOL);
 const fix = f => JSON.parse(fs.readFileSync(FIX + f, 'utf8'));
 const SLUG = fix('config.test.json').pageSlug;

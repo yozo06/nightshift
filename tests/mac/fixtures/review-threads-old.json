@@ -1,0 +1,116 @@
+{
+ "pr": 9002,
+ "project": "PRJ",
+ "repo": "example",
+ "title": "Example change 2",
+ "url": "https://code.example.com/your-team/example/pull/9002/overview",
+ "target": "main",
+ "head": "sample-head-1",
+ "files": 26,
+ "added": 1681,
+ "removed": 16,
+ "approvals": 0,
+ "openTasks": null,
+ "verdict": "approve_after_fixes",
+ "verdictLine": "An example verdict line.",
+ "summary": "An example summary of what the change does and what to look at.",
+ "others": [
+  {
+   "point": "An example point someone else made.",
+   "state": "answered",
+   "where": "general"
+  },
+  {
+   "point": "An example point someone else made.",
+   "state": "fixed",
+   "where": "general"
+  }
+ ],
+ "spots": [
+  {
+   "id": "s1",
+   "level": "check",
+   "title": "Example spot 1",
+   "file": "src/Example/Module1.hs",
+   "line": 24,
+   "url": "https://code.example.com/your-team/example/pull/9002/diff#src/Example/Module1.hs",
+   "why": "An example reason this spot matters.",
+   "checked": "An example of what was checked.",
+   "sure": "checked",
+   "comment": "An example drafted comment for the author.",
+   "anchor": {
+    "path": "src/Example/Module1.hs",
+    "line": 24,
+    "lineType": "ADDED"
+   }
+  },
+  {
+   "id": "s2",
+   "level": "check",
+   "title": "Example spot 2",
+   "file": "src/Example/Module2.hs",
+   "line": 241,
+   "url": "https://code.example.com/your-team/example/pull/9002/diff#src/Example/Module2.hs",
+   "why": "An example reason this spot matters.",
+   "checked": "An example of what was checked.",
+   "sure": "checked",
+   "comment": "An example drafted comment for the author.",
+   "anchor": {
+    "path": "src/Example/Module2.hs",
+    "line": 241,
+    "lineType": "ADDED"
+   }
+  },
+  {
+   "id": "s3",
+   "level": "fine",
+   "title": "Example spot 3",
+   "file": "src/Example/Module3.hs",
+   "line": 241,
+   "url": "https://code.example.com/your-team/example/pull/9002/diff#src/Example/Module3.hs",
+   "why": "An example reason this spot matters.",
+   "checked": "An example of what was checked.",
+   "sure": "checked",
+   "comment": "An example drafted comment for the author.",
+   "anchor": {
+    "path": "src/Example/Module3.hs",
+    "line": 241,
+    "lineType": "ADDED"
+   }
+  }
+ ],
+ "notChecked": [
+  "An example of something that was not checked."
+ ],
+ "reviewedAt": "2026-12-08T06:44:18.706Z",
+ "prUpdatedAt": "2026-12-08T04:37:30.436Z",
+ "round": 3,
+ "yours": [
+  {
+   "point": "An example point of yours, in the shape written before version 15.",
+   "state": "fixed",
+   "where": "src/Example/Module1.hs:10",
+   "note": "An example note on what became of it."
+  },
+  {
+   "point": "An example point of yours, in the shape written before version 15.",
+   "state": "fixed",
+   "where": "general",
+   "note": "An example note on what became of it."
+  },
+  {
+   "point": "An example point of yours, in the shape written before version 15.",
+   "state": "fixed",
+   "where": "src/Example/Module1.hs:12",
+   "note": "An example note on what became of it."
+  },
+  {
+   "point": "An example point of yours, in the shape written before version 15.",
+   "state": "answered",
+   "where": "general",
+   "note": "An example note on what became of it."
+  }
+ ],
+ "author": "Example Author",
+ "changeLine": "An example line on what changed since."
+}

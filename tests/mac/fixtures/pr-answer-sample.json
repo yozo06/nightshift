@@ -1,0 +1,25 @@
+{
+ "note": "Two shapes the answer of get_pull_request may have when it reaches the page. The page takes state and updated_on only; everything else here stands for other people's names and text.",
+ "plain": {
+  "id": 9001,
+  "title": "Example change 1",
+  "description": "Example description",
+  "state": "OPEN",
+  "updated_on": 1796879400000,
+  "created_on": 1796619600000,
+  "author": "Example Author",
+  "author_slug": "example.author",
+  "source_branch": "example-branch-1",
+  "destination_branch": "main",
+  "reviewers": [
+   {
+    "name": "Example Reviewer",
+    "approved": false,
+    "status": "UNAPPROVED"
+   }
+  ]
+ },
+ "wrapped": {
+  "result": "{\"id\": 9001, \"title\": \"Example change 1\", \"description\": \"Example description\", \"state\": \"OPEN\", \"updated_on\": 1796879400000, \"created_on\": 1796619600000, \"author\": \"Example Author\", \"author_slug\": \"example.author\", \"source_branch\": \"example-branch-1\", \"destination_branch\": \"main\", \"reviewers\": [{\"name\": \"Example Reviewer\", \"approved\": false, \"status\": \"UNAPPROVED\"}]}"
+ }
+}

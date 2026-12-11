@@ -1,0 +1,64 @@
+{
+ "syncedAt": "2026-12-10T07:30:00.000Z",
+ "truncated": true,
+ "orderByUpdate": true,
+ "list": [
+  {
+   "pr": 9001,
+   "title": "Example change 1",
+   "author": "Example Author",
+   "updatedAt": "2026-12-10T06:31:59.268Z",
+   "review": "ready",
+   "note": "",
+   "yourState": "approved"
+  },
+  {
+   "pr": 9002,
+   "title": "Example change 2",
+   "updatedAt": "2026-12-10T06:30:21.454Z",
+   "review": "ready",
+   "note": "Example note",
+   "yourState": "unapproved"
+  },
+  {
+   "pr": 9003,
+   "title": "Example change 3",
+   "author": "Example Author",
+   "updatedAt": "2026-12-10T06:12:33.361Z",
+   "review": "ready",
+   "note": "",
+   "yourState": "needs_work"
+  }
+ ],
+ "paused": false,
+ "asked": [
+  {
+   "pr": 9101,
+   "at": "2026-12-10T07:20:00.000Z",
+   "state": "not-open",
+   "line": "That pull request is not open, so there was nothing to review."
+  },
+  {
+   "pr": 9001,
+   "at": "2026-12-10T07:10:00.000Z",
+   "state": "unchanged",
+   "line": "Nothing changed since its review: the same code, and no new reply to your comments."
+  }
+ ],
+ "closed": [
+  {
+   "pr": 9102,
+   "state": "merged",
+   "at": "2026-12-09T15:45:00.000Z"
+  },
+  {
+   "pr": 9101,
+   "state": "merged",
+   "at": "2026-12-08T10:00:00.000Z"
+  },
+  {
+   "pr": 9103,
+   "state": "merged"
+  }
+ ]
+}

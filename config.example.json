@@ -7,7 +7,22 @@
  "repoPath": "/path/to/example-repo",
  "prLinkBase": "https://code.example.com/your-team/example-repo/pull/",
  "pageSlug": "your-page-id",
- "botAccounts": ["ci-bot-1", "system-bot"],
+ "botAccounts": [
+  "ci-bot-1",
+  "system-bot"
+ ],
  "recordsRoot": "/path/to/session-records",
- "knownWords": ["examplecorp", "exampleproduct"]
+ "knownWords": [
+  "examplecorp",
+  "exampleproduct"
+ ],
+ "fetchUrl": "https://example.com/your-team/example-repo.git",
+ "ownerNames": [
+  "Owner One",
+  "owner-1_mail.example.com"
+ ],
+ "generatedPaths": [
+  "^generated/",
+  "\\.lock\\.json$"
+ ]
 }

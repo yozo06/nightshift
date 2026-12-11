@@ -1,0 +1,153 @@
+{
+ "pr": 9002,
+ "project": "PRJ",
+ "repo": "example",
+ "title": "Example change 2",
+ "url": "https://code.example.com/your-team/example/pull/9002/overview",
+ "target": "main",
+ "head": "sample-head-1",
+ "files": 26,
+ "added": 1681,
+ "removed": 16,
+ "approvals": 0,
+ "openTasks": null,
+ "verdict": "approve_after_fixes",
+ "verdictLine": "An example verdict line.",
+ "summary": "An example summary of what the change does and what to look at.",
+ "others": [
+  {
+   "point": "An example point someone else made.",
+   "state": "answered",
+   "where": "general"
+  },
+  {
+   "point": "An example point someone else made.",
+   "state": "fixed",
+   "where": "general"
+  }
+ ],
+ "spots": [
+  {
+   "id": "s1",
+   "level": "check",
+   "title": "Example spot 1",
+   "file": "src/Example/Module1.hs",
+   "line": 24,
+   "url": "https://code.example.com/your-team/example/pull/9002/diff#src/Example/Module1.hs",
+   "why": "An example reason this spot matters.",
+   "checked": "An example of what was checked.",
+   "sure": "checked",
+   "comment": "An example drafted comment for the author.",
+   "anchor": {
+    "path": "src/Example/Module1.hs",
+    "line": 24,
+    "lineType": "ADDED"
+   }
+  },
+  {
+   "id": "s2",
+   "level": "check",
+   "title": "Example spot 2",
+   "file": "src/Example/Module2.hs",
+   "line": 241,
+   "url": "https://code.example.com/your-team/example/pull/9002/diff#src/Example/Module2.hs",
+   "why": "An example reason this spot matters.",
+   "checked": "An example of what was checked.",
+   "sure": "checked",
+   "comment": "An example drafted comment for the author.",
+   "anchor": {
+    "path": "src/Example/Module2.hs",
+    "line": 241,
+    "lineType": "ADDED"
+   }
+  },
+  {
+   "id": "s3",
+   "level": "fine",
+   "title": "Example spot 3",
+   "file": "src/Example/Module3.hs",
+   "line": 241,
+   "url": "https://code.example.com/your-team/example/pull/9002/diff#src/Example/Module3.hs",
+   "why": "An example reason this spot matters.",
+   "checked": "An example of what was checked.",
+   "sure": "checked",
+   "comment": "An example drafted comment for the author.",
+   "anchor": {
+    "path": "src/Example/Module3.hs",
+    "line": 241,
+    "lineType": "ADDED"
+   }
+  }
+ ],
+ "notChecked": [
+  "An example of something that was not checked."
+ ],
+ "reviewedAt": "2026-12-08T06:44:18.706Z",
+ "prUpdatedAt": "2026-12-08T04:37:30.436Z",
+ "round": 3,
+ "yours": [
+  {
+   "point": "An example of the start of your own comment on this line.",
+   "state": "open",
+   "where": "src/Example/Module1.hs:42",
+   "result": "not_settled",
+   "sure": "likely",
+   "reason": "The reply says the case cannot happen, but the code path on line 42 still allows it.",
+   "draft": "Thanks. I still see the empty case reach line 42 when the list is cut. Could we return early there, or add a test that shows it cannot happen?",
+   "thread": 700101,
+   "link": "https://code.example.com/your-team/example/pull/9002/overview?commentId=700101"
+  },
+  {
+   "point": "An example of a general comment of yours.",
+   "state": "open",
+   "where": "general",
+   "result": "not_settled",
+   "sure": "question",
+   "reason": "The reply points to another change that could not be read here.",
+   "draft": "Which change covers this? A link would help me check it.",
+   "thread": 700102,
+   "link": "https://code.example.com/your-team/example/pull/9002/overview?commentId=700102"
+  },
+  {
+   "point": "An example comment that was answered well.",
+   "state": "answered",
+   "where": "src/Example/Module2.hs:7",
+   "result": "holds",
+   "sure": "checked",
+   "reason": "The reply is right: the caller already checks the value before this line.",
+   "thread": 700103,
+   "link": "https://code.example.com/your-team/example/pull/9002/overview?commentId=700103"
+  },
+  {
+   "point": "An example comment that the author fixed.",
+   "state": "fixed",
+   "where": "src/Example/Module3.hs:19",
+   "result": "fixed",
+   "sure": "checked",
+   "reason": "The new commit adds the missing check you asked for.",
+   "thread": 700104,
+   "link": "https://code.example.com/your-team/example/pull/9002/overview?commentId=700104"
+  },
+  {
+   "point": "An example comment nobody answered yet.",
+   "state": "open",
+   "where": "src/Example/Module1.hs:88",
+   "result": "no_reply",
+   "thread": 700105,
+   "link": "https://code.example.com/your-team/example/pull/9002/overview?commentId=700105"
+  },
+  {
+   "point": "An example comment in a thread the script could not place for a reply.",
+   "state": "open",
+   "where": "general",
+   "result": "not_settled",
+   "sure": "likely",
+   "reason": "The reply answers a different question.",
+   "draft": "My question was about the retry, not the timeout. What happens on the second try?",
+   "link": "https://code.example.com/your-team/example/pull/9002/overview?commentId=700106"
+  }
+ ],
+ "author": "Example Author",
+ "changeLine": "An example line on what changed since.",
+ "yoursMore": 2
+}

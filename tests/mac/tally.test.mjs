@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FIX = HERE + '/fixtures/';
 const TOOL = process.env.NS_TALLY_TOOL || HERE + '/../../tools/tally.mjs';
 const TMP = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'ns-tally-'));
+process.on('exit', () => fs.rmSync(TMP, { recursive: true, force: true }));   // a test removes what it made
 const T = await import(TOOL);
 const fix = f => JSON.parse(fs.readFileSync(FIX + f, 'utf8'));
 const SLUG = fix('config.test.json').pageSlug;

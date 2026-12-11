@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FIX = HERE + '/fixtures/';
 const TOOL = process.env.NS_TEAM_TOOL || HERE + '/../../tools/team.mjs';
 const TMP = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'ns-team-'));
+process.on('exit', () => fs.rmSync(TMP, { recursive: true, force: true }));   // a test removes what it made
 const CFG = JSON.parse(fs.readFileSync(FIX + 'config.test.json', 'utf8'));
 const NOW = Date.now(), DAY = 864e5, ago = d => Math.round(NOW - d * DAY);
 let k = 0;

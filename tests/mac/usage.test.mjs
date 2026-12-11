@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FIX = HERE + '/fixtures/';
 const TOOL = process.env.NS_USAGE_TOOL || HERE + '/../../tools/usage.mjs';
 const TMP = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'ns-usage-'));
+process.on('exit', () => fs.rmSync(TMP, { recursive: true, force: true }));   // a test removes what it made
 let k = 0;
 const T = s => '2026-12-07T' + s + '.000Z';
 const U = (i, o, r, w) => ({ input_tokens: i, output_tokens: o, cache_read_input_tokens: r, cache_creation_input_tokens: w });

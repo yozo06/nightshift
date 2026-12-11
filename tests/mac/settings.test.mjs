@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FIX = HERE + '/fixtures/', TOOLS = path.resolve(HERE, '../../tools');
 const SETTINGS = process.env.NS_SETTINGS_TOOL || TOOLS + '/settings.mjs';
 const TMP = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'ns-settings-'));
+process.on('exit', () => fs.rmSync(TMP, { recursive: true, force: true }));   // a test removes what it made
 const GOOD = JSON.parse(fs.readFileSync(FIX + 'config.test.json', 'utf8'));
 let k = 0;
 // a root folder with the given settings (null: no config.json at all)
@@ -19,7 +20,7 @@ const without = key => { const c = Object.assign({}, GOOD); delete c[key]; retur
 // call one exported function of settings.mjs in a child process
 const call = (dir, fn, env) => spawnSync(process.execPath, ['--input-type=module', '-e', `import * as S from ${JSON.stringify(SETTINGS)}; console.log(JSON.stringify(S.${fn}()));`],
   { encoding: 'utf8', env: Object.assign({}, process.env, { NS_ROOT: dir, NS_RECORDS_ROOT: '' }, env || {}) });
-const NEEDED = { repoPath: 'repoPath', prLinkBase: 'prLinkBase', projectKey: 'projectKey', repository: 'repository', pageSlug: 'pageSlug', botAccounts: 'botAccounts', recordsRoot: 'recordsRoot' };
+const NEEDED = { repoPath: 'repoPath', prLinkBase: 'prLinkBase', projectKey: 'projectKey', repository: 'repository', pageSlug: 'pageSlug', botAccounts: 'botAccounts', recordsRoot: 'recordsRoot', fetchUrl: 'fetchUrl', authorId: 'authorId' };
 
 test('every key a tool needs is returned when the file holds it', () => {
   const d = root(GOOD);
@@ -67,6 +68,14 @@ test('knownWords is optional: none when absent, and the file is read again for e
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import * as S from ${JSON.stringify(SETTINGS)};
     process.env.NS_ROOT = ${JSON.stringify(one)}; const a = S.pageSlug(); process.env.NS_ROOT = ${JSON.stringify(two)}; console.log(JSON.stringify([a, S.pageSlug()]));`], { encoding: 'utf8' });
   assert.deepEqual(JSON.parse(r.stdout), [GOOD.pageSlug, 'a-different-page']);
+});
+
+test('ownerNames and generatedPaths are optional: none when absent', () => {
+  for (const key of ['ownerNames', 'generatedPaths']) {
+    assert.deepEqual(JSON.parse(call(root(without(key)), key).stdout), [], key);
+    assert.deepEqual(JSON.parse(call(root(GOOD), key).stdout), GOOD[key], key);
+    assert.deepEqual(JSON.parse(call(root(Object.assign({}, GOOD, { [key]: 'not a list' })), key).stdout), [], key + ': a value of the wrong kind counts as absent');
+  }
 });
 
 test('the root folder is the one above tools/ unless NS_ROOT moves it', () => {

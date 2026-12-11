@@ -46,3 +46,12 @@ export const botAccounts = () => need('botAccounts', 'list');     // accounts on
 export const recordsRoot = () => process.env.NS_RECORDS_ROOT || need('recordsRoot', 'path');   // where the app keeps its session records
 // words the privacy filter never takes for a name (the owner's own product and company words): none when the key is absent
 export const knownWords = () => want('knownWords', 'list') || [];
+// where the sweep fetches pull request branches from (a git address; the owner's clone at repoPath is only read and fetched into)
+export const fetchUrl = () => need('fetchUrl');
+// other names the owner appears under on the code host (display name, the full account name): none when the key is absent
+export const ownerNames = () => want('ownerNames', 'list') || [];
+// path patterns (regular expressions) for files a tool writes in the repository: they do not count toward the size of a change.
+// Lock files are always left out of the count; this key adds the repository's own generated files. None when the key is absent.
+export const generatedPaths = () => want('generatedPaths', 'list') || [];
+// the owner's account name on the code host
+export const authorId = () => need('authorId');

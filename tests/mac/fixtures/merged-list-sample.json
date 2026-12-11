@@ -1,0 +1,78 @@
+{
+ "is_last_page": false,
+ "total": 4,
+ "pull_requests": [
+  {
+   "id": 9102,
+   "title": "Example change 102",
+   "state": "MERGED",
+   "updated_on": 1796831100000,
+   "created_on": 1796744700000,
+   "author": "Example Author",
+   "author_slug": "example.author",
+   "source_branch": "example-branch-102",
+   "destination_branch": "main",
+   "reviewers": [
+    {
+     "name": "Example Reviewer",
+     "approved": true,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  {
+   "id": 9150,
+   "title": "Example change 150",
+   "state": "MERGED",
+   "updated_on": 1796817600000,
+   "created_on": 1796731200000,
+   "author": "Example Author",
+   "author_slug": "example.author",
+   "source_branch": "example-branch-150",
+   "destination_branch": "main",
+   "reviewers": [
+    {
+     "name": "Example Reviewer",
+     "approved": true,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  {
+   "id": 9101,
+   "title": "Example change 101",
+   "state": "MERGED",
+   "updated_on": 1796724000000,
+   "created_on": 1796637600000,
+   "author": "Example Author",
+   "author_slug": "example.author",
+   "source_branch": "example-branch-101",
+   "destination_branch": "main",
+   "reviewers": [
+    {
+     "name": "Example Reviewer",
+     "approved": true,
+     "status": "APPROVED"
+    }
+   ]
+  },
+  {
+   "id": 9160,
+   "title": "Example change 160",
+   "state": "MERGED",
+   "updated_on": 1796634000000,
+   "created_on": 1796547600000,
+   "author": "Example Author",
+   "author_slug": "example.author",
+   "source_branch": "example-branch-160",
+   "destination_branch": "main",
+   "reviewers": [
+    {
+     "name": "Example Reviewer",
+     "approved": true,
+     "status": "APPROVED"
+    }
+   ]
+  }
+ ]
+}

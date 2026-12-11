@@ -12,8 +12,7 @@
 // questions, chats, replies or visits, and nothing here deletes. Outside a night run it takes the sweep lock itself.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { die, readJsonOr, writeJson, lockHolder, readPageAnswers, preferRunRecord } from './lib.mjs';
-import { recordsRoot } from './settings.mjs';
+import { die, readJsonOr, writeJson, lockHolder, readPageAnswers, findListAnswer } from './lib.mjs';
 import { root, runsDir, RUN_ID, say, isObj, isoMs, nowMs, iso, dayOf, isDay, dayStart, addDays, argvOf, optOf, readRun, kindOf, readConfig, gateFor, cleanDeep, dirtyTexts,
   validNow, planFacts, staleFor, readDoc, writeOps, setOp, opsKey, LOCK_MS, reviewsWrite } from './now.mjs';
 
@@ -61,42 +60,7 @@ const toMs = v => {
   return isoMs(v);
 };
 // The newest answer to list_pull_requests (state MERGED, the configured repository) since this run started, from the session record.
-function findMerged(sinceMs, repo, runId) {
-  const base = recordsRoot(), files = [];
-  const ls = d => { try { return fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return []; } };
-  for (const d of ls(base)) if (d.isDirectory()) for (const f of ls(base + '/' + d.name)) {
-    if (!f.isFile() || !f.name.endsWith('.jsonl')) continue;
-    const full = base + '/' + d.name + '/' + f.name; let info = null; try { info = fs.statSync(full); } catch (e) { continue; }
-    if (info.mtimeMs >= sinceMs && info.size < 400e6) files.push(full);
-  }
-  files.splice(0, files.length, ...preferRunRecord(files, runId));
-  const unwrap = v => { if (isObj(v) && typeof v.result === 'string') { try { v = JSON.parse(v.result); } catch (e) { return null; } } return Array.isArray(v) || isObj(v) ? v : null; };
-  let best = null;
-  for (const file of files) {
-    const asked = new Map(); let text = ''; try { text = fs.readFileSync(file, 'utf8'); } catch (e) { continue; }
-    for (const line of text.split('\n')) {
-      if (!line.includes('list_pull_requests') && ![...asked.keys()].some(k => line.includes(k))) continue;
-      let o = null; try { o = JSON.parse(line); } catch (e) { continue; }
-      const at = Date.parse(o && o.timestamp || ''), c = o && o.message && o.message.content;
-      if (!isFinite(at) || at < sinceMs || !Array.isArray(c)) continue;
-      for (const b of c) {
-        if (!isObj(b)) continue;
-        if (o.type === 'assistant' && b.type === 'tool_use' && /(?:^|__)list_pull_requests$/.test(String(b.name)) && isObj(b.input) && String(b.input.state).toUpperCase() === 'MERGED' && String(b.input.repo_slug).toLowerCase() === repo.toLowerCase()) asked.set(String(b.id), at);
-        if (o.type === 'user' && b.type === 'tool_result' && asked.has(String(b.tool_use_id)) && !b.is_error) {
-          const t = Array.isArray(b.content) ? b.content.map(x => (x && typeof x.text === 'string' ? x.text : '')).join('') : typeof b.content === 'string' ? b.content : '';
-          let v = null; try { v = unwrap(JSON.parse(t)); } catch (e) { v = null; }
-          if (!v) {   // a long answer: the app saved it to a file of its own and left only the path
-            const m = /saved to (\/[^\s"']+\.(?:txt|json))/.exec(t);
-            if (m) { try { const real = fs.realpathSync(m[1]); if (real.startsWith(fs.realpathSync(base) + '/') && fs.statSync(real).size < 30e6) v = unwrap(readJsonOr(real, null)); } catch (e) { v = null; } }
-          }
-          const rows = Array.isArray(v) ? v : isObj(v) && Array.isArray(v.pull_requests) ? v.pull_requests : null;
-          if (rows && (!best || at > best.at)) best = { at, rows, lastPage: isObj(v) && typeof v.is_last_page === 'boolean' ? v.is_last_page : null };
-        }
-      }
-    }
-  }
-  return best;
-}
+const findMerged = (sinceMs, repo, runId) => findListAnswer({ sinceMs, repo, runId, state: 'MERGED' });   // the finder is shared with sweep.mjs plan (lib.mjs)
 // rows of the merged list as { ms, mine }; cut says the list may stop before the day starts (a page holds 50)
 function mergedFacts(found, cfg) {
   if (!found || !cfg) return null;

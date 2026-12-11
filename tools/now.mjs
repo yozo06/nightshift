@@ -104,7 +104,9 @@ export function planFacts(dir) {
   const P = readJsonOr(dir + '/plan.json', null);
   if (!isObj(P) || !Array.isArray(P.picks)) return { picks: 0, held: 0, known: false };
   const held = isObj(P.asked) && Array.isArray(P.asked.list) ? P.asked.list.filter(a => isObj(a) && a.plan === 'held').length : 0;
-  return { picks: clampInt(P.picks.length, 0, 12), held: clampInt(held, 0, 50), known: true };
+  // a reload not yet decided will probably need a review place, so it counts as a pick (the settle pass may lay one out later)
+  const reloads = isObj(P.asked) && Array.isArray(P.asked.list) ? Math.min(6, P.asked.list.filter(a => isObj(a) && a.plan === 'reload').length) : 0;
+  return { picks: clampInt(P.picks.length + reloads, 0, 12), held: clampInt(held, 0, 50), known: true };
 }
 export const staleFor = f => (f.known && f.picks === 0 ? 20 : 90);
 
@@ -138,6 +140,12 @@ export function reviewsWrite(id) {
   const r = spawnSync(process.execPath, [CHECK, '--run', id], { encoding: 'utf8', timeout: 60000, env: Object.assign({}, process.env, { NS_SWEEP_LOG: root() + '/log' }) });
   let o = null; try { o = JSON.parse(r.stdout); } catch (e) { o = null; }
   if (!isObj(o)) return fs.existsSync(runsDir() + '/' + id + '/out/ops.json') ? undefined : 'none';   // the checker could not say; no ops file means nothing was to be written
+  // a run whose write went out in parts: the checker answers with one row per part, not with one found/refused of its own
+  if (Array.isArray(o.parts)) {
+    if (!o.parts.some(p => isObj(p) && p.found === true)) return 'none';
+    if (o.parts.some(p => isObj(p) && p.refused === true)) return 'refused';
+    return o.exact === true ? 'ok' : 'differs';
+  }
   if (o.found !== true) return 'none';
   if (o.refused === true) return 'refused';
   if (o.exact !== true) return 'differs';

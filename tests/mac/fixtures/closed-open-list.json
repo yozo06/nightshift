@@ -1,0 +1,8 @@
+{
+ "is_last_page": true,
+ "pull_requests": [
+  { "id": 9001, "title": "Example change 1", "author": "Quill Rowan", "author_slug": "quill.rowan_example.invalid", "destination_branch": "refs/heads/main", "updated_on": 1796900000000, "reviewers": [] },
+  { "id": 9002, "title": "Example change 2", "author": "Quill Rowan", "author_slug": "quill.rowan_example.invalid", "destination_branch": "refs/heads/main", "updated_on": 1796899000000, "reviewers": [] },
+  { "id": 9206, "title": "Example change 206 (also in the open list)", "author": "Quill Rowan", "author_slug": "quill.rowan_example.invalid", "destination_branch": "refs/heads/main", "updated_on": 1796898000000, "reviewers": [] }
+ ]
+}

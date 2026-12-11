@@ -8,6 +8,12 @@ asks the owner when it must. It never sends anything for them: every post, appro
 This is an early copy, made public a few files at a time. Most of the tool still lives in a private working copy and
 comes here only once its hosts, names and folders have moved into a settings file. Expect gaps.
 
+What is here so far: the shared tools (`tools/`: the sweep, the day counter, the run status, the usage count, the team
+view, the write check and the settings reader), the sweep recipe (`sweep.md`), the shapes of the documents the page and the
+machine side share (`state-shapes.md` and `contracts/`), the tests, and a design for an engine that would start the jobs
+by itself (`docs/engine-design.md`, not built). What is not here yet: the page itself and the review workflow the sweep
+starts. Both hold names of the owner's own repository and need a settings mechanism of their own first.
+
 ## The two halves
 
 - **The page.** One web page the owner opens on their phone or computer. It shows what is waiting for the owner, what changed
@@ -37,7 +43,23 @@ tools do not handle those at all.
 | `pageSlug` | The id of the hosted page's database, the one place the page and the machine side meet. |
 | `botAccounts` | Accounts on the code host that are robots, not people. The team view leaves them out. |
 | `recordsRoot` | The folder where the app keeps its session records. The tools read them to check what was sent and to count what a run used. |
+| `fetchUrl` | Where the sweep fetches pull request branches from: the git address of the repository (for example `https://example.com/your-team/example-repo.git`). Only a real run needs it. |
+| `ownerNames` | Optional. Other names the owner shows under on the code host (the display name, the full account name with a mail domain). The owner's own pull requests are listed and never reviewed. |
+| `generatedPaths` | Optional. Path patterns (regular expressions) for files a tool writes in the repository. They do not count toward the size of a change. Lock files are always left out of the count. |
 | `knownWords` | Optional. Words of your own (product, company) that the privacy filter must never mask as if they were a person's name. |
+
+## Tests
+
+Every test is a Node script that makes its own throwaway folders (and removes them when it ends) and never uses the network.
+Run them all with:
+
+```
+node --test tests/mac/*.test.mjs
+```
+
+`tests/mac/sweep-harness.mjs` builds the throwaway worlds the sweep tests use (an empty git clone, a log folder, a settings file
+made from `tests/mac/fixtures/config.test.json`, invented pull requests). Several tests accept an environment variable that
+swaps in a deliberately broken copy of a tool, to prove the tests can fail.
 
 ## Contributing
 

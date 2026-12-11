@@ -198,7 +198,7 @@ test('lockHolder: none held is null; a held lock names its run and age; it chang
   const h = lockHolder();
   assert.equal(h.run, 'run-20261207T223015');
   assert.ok(h.ageMs >= 2 * 3.6e6 - 1000 && h.ageMs < 2 * 3.6e6 + 60000, String(h.ageMs));
-  assert.equal(fs.statSync(lock).mtimeMs, old.getTime());   // not touched
+  assert.ok(Math.abs(fs.statSync(lock).mtimeMs - old.getTime()) < 1, 'not touched');   // the file system keeps fractions of a millisecond: compare to the millisecond
   assert.deepEqual(fs.readdirSync(lock), ['run']);
   fs.writeFileSync(lock + '/run', 'not a run id');
   assert.equal(lockHolder().run, null);

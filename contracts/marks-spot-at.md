@@ -17,7 +17,9 @@ Each spot of a review that is posted or queued carries `at`, so the tally can co
 - a spot that was only copied or dropped gets the time of the press that posts or queues it.
 
 ## Caps
-`at` is one ISO string of at most 40 characters. No other new key.
+`at` is one ISO string of at most 40 characters. The one other kind of key a `spots` map may hold is the owner's reply to a
+thread, `re-<thread>`: it is defined in section 3 of `reviews-stay-true.md`, and the tally counts a posted one with a readable
+`at` exactly like any other posted spot (a posted one with no readable `at` is not counted).
 
 ## Missing or malformed
 A spot with no `at`, or an `at` that is not a time, is not counted in `sent`. The tally never invents one. Posted spots count from the day v14 went live.

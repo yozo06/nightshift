@@ -6,7 +6,22 @@
  "prLinkBase": "https://code.example.com/your-team/example/pull/",
  "projectKey": "PRJ",
  "pageSlug": "test-page-id",
- "botAccounts": ["system-bot", "ci-bot-1"],
+ "botAccounts": [
+  "system-bot",
+  "ci-bot-1"
+ ],
  "recordsRoot": "/path/to/session-records",
- "knownWords": ["acme", "widgetco"]
+ "knownWords": [
+  "acme",
+  "widgetco"
+ ],
+ "ownerNames": [
+  "Author One",
+  "author-1_acme.test"
+ ],
+ "fetchUrl": "https://git.example.invalid/team/example.git",
+ "generatedPaths": [
+  "^gen/",
+  "\\.generated\\.txt$"
+ ]
 }
